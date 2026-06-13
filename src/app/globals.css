@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --notion-bg: #ffffff;
+  --notion-sidebar: #f7f6f3;
+  --notion-hover: rgba(55, 53, 47, 0.08);
+  --notion-border: rgba(55, 53, 47, 0.09);
+  --notion-text: #37352f;
+  --notion-muted: rgba(55, 53, 47, 0.65);
+  --notion-accent: #2383e2;
+  --notion-code-bg: rgba(135, 131, 120, 0.15);
+  --notion-quote-border: #37352f;
+  --notion-callout-bg: rgba(255, 212, 0, 0.15);
+}
+
+.dark {
+  --notion-bg: #191919;
+  --notion-sidebar: #202020;
+  --notion-hover: rgba(255, 255, 255, 0.055);
+  --notion-border: rgba(255, 255, 255, 0.09);
+  --notion-text: rgba(255, 255, 255, 0.9);
+  --notion-muted: rgba(255, 255, 255, 0.5);
+  --notion-accent: #529cca;
+  --notion-code-bg: rgba(135, 131, 120, 0.25);
+  --notion-quote-border: rgba(255, 255, 255, 0.4);
+  --notion-callout-bg: rgba(255, 212, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--notion-bg);
+  color: var(--notion-text);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Contenteditable placeholder */
+[contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: var(--notion-muted);
+  pointer-events: none;
+}
+
+/* Scrollbar styling */
+.notion-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.notion-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notion-scroll::-webkit-scrollbar-thumb {
+  background: rgba(55, 53, 47, 0.16);
+  border-radius: 4px;
+}
+
+.dark .notion-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Block focus ring */
+.block-wrapper:focus-within .block-handle {
+  opacity: 1;
+}
+
+/* Mobile safe area */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Prevent iOS zoom on input focus */
+@media (max-width: 768px) {
+  [contenteditable],
+  input,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Selection color */
+::selection {
+  background: rgba(35, 131, 226, 0.28);
+}
+
+.dark ::selection {
+  background: rgba(82, 156, 202, 0.35);
+}
